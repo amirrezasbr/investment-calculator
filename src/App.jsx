@@ -1,5 +1,7 @@
 import Header from "./components/Header";
+import Table from "./components/Table";
 import UserInputs from "./components/UserInputs";
+import { calculateInvestmentResults } from "./util/investment";
 import { useState } from "react";
 
 const Initial_Values = {
@@ -12,31 +14,13 @@ const Initial_Values = {
 function App() {
   let [initialInvestmentsValue, setInvestmentValue] = useState(Initial_Values);
 
-  // function handleAnnualInvestmentValue(event) {
-  //   event.preventDefault();
-  //   setInvestmentValue({
-  //     ...initialInvestmentsValue,
-  //     annualInvestment: +event.target.value,
-  //   });
-  // }
-  // function handleExpectedReturnValue(event) {
-  //   event.preventDefault();
-  //   setInvestmentValue({
-  //     ...initialInvestmentsValue,
-  //     expectedReturn: +event.target.value,
-  //   });
-  // }
-  // function handleDurationValue(event) {
-  //   event.preventDefault();
-  //   setInvestmentValue({
-  //     ...initialInvestmentsValue,
-  //     duration: +event.target.value,
-  //   });
-  // }
+  const tableData = [...calculateInvestmentResults(initialInvestmentsValue)];
+  console.log(typeof tableData);
   return (
     <main>
       <Header />
       <UserInputs onChange={setInvestmentValue} />
+      <Table tableData={tableData} />
     </main>
   );
 }

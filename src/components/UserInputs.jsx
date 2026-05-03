@@ -1,12 +1,5 @@
-import { calculateInvestmentResults } from "../util/investment";
-
 export default function UserInputs({ onChange }) {
-  function calculateResult() {
-    const x = calculateInvestmentResults(initialInvestmentsValue);
-    console.log(x);
-  }
   function handleChangeInputs(event) {
-    console.log("test", event);
     event.preventDefault();
 
     const { name, value } = event.target;
@@ -15,7 +8,6 @@ export default function UserInputs({ onChange }) {
       ...prev,
       [name]: +value,
     }));
-    console.log(onChange);
   }
 
   return (
