@@ -1,50 +1,22 @@
 import { calculateInvestmentResults } from "../util/investment";
-import { useState } from "react";
-const Intial_Values = {
-  initialInvestment: "",
-  annualInvestment: "",
-  expectedReturn: "",
-  duration: "",
-};
-export default function UserInputs() {
-  let [initialInvestmentsValue, setInvestmentValue] = useState(Intial_Values);
 
+export default function UserInputs({ onChange }) {
   function calculateResult() {
     const x = calculateInvestmentResults(initialInvestmentsValue);
     console.log(x);
   }
+  function handleChangeInputs(event) {
+    console.log("test", event);
+    event.preventDefault();
 
-  function handleInitialInvestmentValue(event) {
-    event.preventDefault();
-    console.log(typeof +event.target.value);
-    setInvestmentValue({
-      ...initialInvestmentsValue,
-      initialInvestment: +event.target.value,
-    });
-  }
-  function handleAnnualInvestmentValue(event) {
-    event.preventDefault();
-    setInvestmentValue({
-      ...initialInvestmentsValue,
-      annualInvestment: +event.target.value,
-    });
-  }
-  function handleExpectedReturnValue(event) {
-    event.preventDefault();
-    setInvestmentValue({
-      ...initialInvestmentsValue,
-      expectedReturn: +event.target.value,
-    });
-  }
-  function handleDurationValue(event) {
-    event.preventDefault();
-    setInvestmentValue({
-      ...initialInvestmentsValue,
-      duration: +event.target.value,
-    });
-  }
+    const { name, value } = event.target;
 
-  calculateResult();
+    onChange((prev) => ({
+      ...prev,
+      [name]: +value,
+    }));
+    console.log(onChange);
+  }
 
   return (
     <form id="user-input">
@@ -56,7 +28,7 @@ export default function UserInputs() {
             name="initialInvestment"
             type="number"
             placeholder="Please enter your value"
-            onChange={handleInitialInvestmentValue}
+            onChange={handleChangeInputs}
           />
         </label>
         <label htmlFor="annualInvestment">
@@ -66,7 +38,7 @@ export default function UserInputs() {
             name="annualInvestment"
             type="number"
             placeholder="Please enter your value"
-            onChange={handleAnnualInvestmentValue}
+            onChange={handleChangeInputs}
           />
         </label>
       </div>
@@ -78,7 +50,7 @@ export default function UserInputs() {
             id="expectedReturn"
             name="expectedReturn"
             placeholder="Please enter your value"
-            onChange={handleExpectedReturnValue}
+            onChange={handleChangeInputs}
           />
         </label>
         <label htmlFor="duration">
@@ -88,7 +60,7 @@ export default function UserInputs() {
             name="duration"
             type="number"
             placeholder="Please enter your value"
-            onChange={handleDurationValue}
+            onChange={handleChangeInputs}
           />
         </label>
       </div>
