@@ -11,8 +11,11 @@ export default function UserInputs({ onChange }) {
   }
 
   return (
+    // <section id="user-input">
+
     <form id="user-input">
-      <div className="input-group">
+      {/* my solution */}
+      {/* <div className="input-group">
         <label>
           initial Investment
           <input
@@ -20,6 +23,7 @@ export default function UserInputs({ onChange }) {
             name="initialInvestment"
             type="number"
             placeholder="Please enter your value"
+            required
             onChange={handleChangeInputs}
           />
         </label>
@@ -30,6 +34,7 @@ export default function UserInputs({ onChange }) {
             name="annualInvestment"
             type="number"
             placeholder="Please enter your value"
+            required
             onChange={handleChangeInputs}
           />
         </label>
@@ -42,6 +47,7 @@ export default function UserInputs({ onChange }) {
             id="expectedReturn"
             name="expectedReturn"
             placeholder="Please enter your value"
+            required
             onChange={handleChangeInputs}
           />
         </label>
@@ -52,9 +58,59 @@ export default function UserInputs({ onChange }) {
             name="duration"
             type="number"
             placeholder="Please enter your value"
+            required
             onChange={handleChangeInputs}
           />
         </label>
+      </div> */}
+      {/* maxi millian solution */}
+      <div className="input-group">
+        <p>
+          <label>initial Investment</label>
+          <input
+            id="initialInvestment"
+            name="initialInvestment"
+            type="number"
+            placeholder="Please enter your value"
+            required
+            onChange={handleChangeInputs}
+          />
+        </p>
+        <p>
+          <label htmlFor="annualInvestment">annual Investment</label>
+          <input
+            id="annualInvestment"
+            name="annualInvestment"
+            type="number"
+            placeholder="Please enter your value"
+            required
+            onChange={handleChangeInputs}
+          />
+        </p>
+      </div>
+      <div className="input-group">
+        <p>
+          <label htmlFor="expectedReturn">expected Return</label>
+          <input
+            type="number"
+            id="expectedReturn"
+            name="expectedReturn"
+            placeholder="Please enter your value"
+            required
+            onChange={handleChangeInputs}
+          />
+        </p>
+        <p>
+          <label htmlFor="duration">duration</label>
+          <input
+            id="duration"
+            name="duration"
+            type="number"
+            placeholder="Please enter your value"
+            required
+            onChange={handleChangeInputs}
+          />
+        </p>
       </div>
     </form>
   );

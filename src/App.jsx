@@ -15,7 +15,6 @@ function App() {
   let [initialInvestmentsValue, setInvestmentValue] = useState(Initial_Values);
 
   const tableData = [...calculateInvestmentResults(initialInvestmentsValue)];
-  console.log(typeof tableData);
   return (
     <main>
       <Header />
